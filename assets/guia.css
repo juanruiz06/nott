@@ -129,6 +129,8 @@ footer a {
   transform: translateY(-3px);
 }
 .app {
+  flex-shrink: 0;
+  white-space: nowrap;
   margin-left: auto;
   background: var(--ink);
   border-radius: 40px;
@@ -389,7 +391,7 @@ footer a:last-child {
 @media (max-width: 740px) {
   header .barra {
     min-height: 68px;
-    gap: 16px;
+    gap: 12px;
   }
   .barra .marca {
     font-size: 27px;
@@ -400,6 +402,8 @@ footer a:last-child {
     height: 30px;
   }
   .barra .sitio {
+    min-width: 0;
+    overflow-wrap: anywhere;
     gap: 3px;
     font-size: 14px;
   }
@@ -524,10 +528,12 @@ footer a:last-child {
     margin: 0;
   }
 }
-@media (max-width: 385px) {
+@media (max-width: 409px) {
   .barra .sitio {
     display: none;
   }
+}
+@media (max-width: 385px) {
   .ciudades {
     grid-template-columns: 1fr;
   }
