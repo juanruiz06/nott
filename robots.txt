@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nott.es/sitemap.xml
+# NOTT guia
