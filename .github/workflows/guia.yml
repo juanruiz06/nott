@@ -1,0 +1,14 @@
+name: Guía pública
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check assets/guia.js
+      - run: node .github/guia.mjs
