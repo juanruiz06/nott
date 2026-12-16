@@ -53,6 +53,10 @@
 <url><loc>https://nott.es/alicante/la-chica-de-ayer-denia/</loc></url>
 <url><loc>https://nott.es/alicante/sala-marearock/</loc></url>
 <url><loc>https://nott.es/alicante/dutton-club/</loc></url>
+<url><loc>https://nott.es/almeria/</loc></url>
+<url><loc>https://nott.es/almeria/burana/</loc></url>
+<url><loc>https://nott.es/almeria/canta-la-gallina/</loc></url>
+<url><loc>https://nott.es/almeria/la-clasica/</loc></url>
 <url><loc>https://nott.es/aviles/</loc></url>
 <url><loc>https://nott.es/aviles/space-four/</loc></url>
 <url><loc>https://nott.es/badalona/</loc></url>
@@ -155,6 +159,8 @@
 <url><loc>https://nott.es/burgos/la-rua/</loc></url>
 <url><loc>https://nott.es/burgos/la-espaderia/</loc></url>
 <url><loc>https://nott.es/burgos/kava-bar/</loc></url>
+<url><loc>https://nott.es/cabo-de-palos/</loc></url>
+<url><loc>https://nott.es/cabo-de-palos/atico-mamaluna/</loc></url>
 <url><loc>https://nott.es/cadiz/</loc></url>
 <url><loc>https://nott.es/cadiz/momart-theatre/</loc></url>
 <url><loc>https://nott.es/cadiz/soho-alternative-bar/</loc></url>
@@ -169,11 +175,16 @@
 <url><loc>https://nott.es/cordoba/long-rock/</loc></url>
 <url><loc>https://nott.es/cordoba/jazz-cafe/</loc></url>
 <url><loc>https://nott.es/cordoba/sojo-ribera/</loc></url>
+<url><loc>https://nott.es/cordoba/automatico-muzic-bar/</loc></url>
+<url><loc>https://nott.es/cordoba/gongora-gran-cafe/</loc></url>
 <url><loc>https://nott.es/coslada/</loc></url>
 <url><loc>https://nott.es/coslada/dlocos/</loc></url>
 <url><loc>https://nott.es/coslada/the-joker-club/</loc></url>
+<url><loc>https://nott.es/coslada/blackstar-club/</loc></url>
 <url><loc>https://nott.es/dehesa-de-campoamor/</loc></url>
 <url><loc>https://nott.es/dehesa-de-campoamor/xairo/</loc></url>
+<url><loc>https://nott.es/dos-hermanas/</loc></url>
+<url><loc>https://nott.es/dos-hermanas/noura-la-terraza/</loc></url>
 <url><loc>https://nott.es/elche/</loc></url>
 <url><loc>https://nott.es/elche/cooler/</loc></url>
 <url><loc>https://nott.es/fuenlabrada/</loc></url>
@@ -228,6 +239,15 @@
 <url><loc>https://nott.es/ibiza/baloo-ibiza/</loc></url>
 <url><loc>https://nott.es/ibiza/sigma-club/</loc></url>
 <url><loc>https://nott.es/ibiza/swag-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/zazu-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/tantra-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/the-rock-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/plastik-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/the-maine-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/el-chupito-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/jj-bar-ibiza/</loc></url>
+<url><loc>https://nott.es/ibiza/la-kokotxa/</loc></url>
+<url><loc>https://nott.es/ibiza/coolture-cafe-ibiza/</loc></url>
 <url><loc>https://nott.es/jerez-de-la-frontera/</loc></url>
 <url><loc>https://nott.es/jerez-de-la-frontera/hoyo-jerez/</loc></url>
 <url><loc>https://nott.es/jerez-de-la-frontera/blue-monkey/</loc></url>
@@ -350,6 +370,9 @@
 <url><loc>https://nott.es/madrid/el-sotano/</loc></url>
 <url><loc>https://nott.es/madrid/fun-house/</loc></url>
 <url><loc>https://nott.es/madrid/la-sala-live/</loc></url>
+<url><loc>https://nott.es/madrid/cien-por-cien/</loc></url>
+<url><loc>https://nott.es/madrid/liberty-madrid/</loc></url>
+<url><loc>https://nott.es/madrid/el-pez-gato/</loc></url>
 <url><loc>https://nott.es/malaga/</loc></url>
 <url><loc>https://nott.es/malaga/barsovia-club/</loc></url>
 <url><loc>https://nott.es/malaga/sala-paris-15/</loc></url>
@@ -396,6 +419,7 @@
 <url><loc>https://nott.es/mataro/particular/</loc></url>
 <url><loc>https://nott.es/mataro/miracle/</loc></url>
 <url><loc>https://nott.es/mataro/sala-clap/</loc></url>
+<url><loc>https://nott.es/mataro/nova-mataro/</loc></url>
 <url><loc>https://nott.es/mostoles/</loc></url>
 <url><loc>https://nott.es/mostoles/single-love-city/</loc></url>
 <url><loc>https://nott.es/murcia/</loc></url>
@@ -481,6 +505,8 @@
 <url><loc>https://nott.es/santa-cruz-de-tenerife/bambu-lounge/</loc></url>
 <url><loc>https://nott.es/santa-cruz-de-tenerife/urban-180/</loc></url>
 <url><loc>https://nott.es/santa-cruz-de-tenerife/tao/</loc></url>
+<url><loc>https://nott.es/santa-cruz-de-tenerife/bongo-anaga/</loc></url>
+<url><loc>https://nott.es/santa-cruz-de-tenerife/anaga-15/</loc></url>
 <url><loc>https://nott.es/santander/</loc></url>
 <url><loc>https://nott.es/santander/sala-niagara/</loc></url>
 <url><loc>https://nott.es/santander/summum/</loc></url>
@@ -572,6 +598,7 @@
 <url><loc>https://nott.es/valencia/umbracle/</loc></url>
 <url><loc>https://nott.es/valencia/destino-puerto/</loc></url>
 <url><loc>https://nott.es/valencia/mulligans/</loc></url>
+<url><loc>https://nott.es/valencia/tropicana-alginet/</loc></url>
 <url><loc>https://nott.es/valladolid/</loc></url>
 <url><loc>https://nott.es/valladolid/maraca/</loc></url>
 <url><loc>https://nott.es/valladolid/coocon-club/</loc></url>
@@ -605,5 +632,7 @@
 <url><loc>https://nott.es/zaragoza/kenbo/</loc></url>
 <url><loc>https://nott.es/zaragoza/reset-club/</loc></url>
 <url><loc>https://nott.es/zaragoza/sala-z/</loc></url>
+<url><loc>https://nott.es/zaragoza/daluxe/</loc></url>
+<url><loc>https://nott.es/zaragoza/gran-cafe-zaragozano/</loc></url>
 </urlset>
 <!-- Guía de NOTT · generada desde herramientas/guia -->
