@@ -659,3 +659,32 @@ footer a:last-child {
     flex: 0 0 42%;
   }
 }
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 20px;
+}
+.categorias a {
+  display: inline-block;
+  white-space: nowrap;
+  padding-block: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.categorias a:hover {
+  text-decoration-color: currentColor;
+}
+.categorias span {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+.indice:has(.categorias) + .lista {
+  margin-top: 24px;
+}
