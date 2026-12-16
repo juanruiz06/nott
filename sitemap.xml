@@ -134,6 +134,7 @@
 <url><loc>https://nott.es/barcelona/33-45-bar-gallery/</loc></url>
 <url><loc>https://nott.es/barcelona/negro/</loc></url>
 <url><loc>https://nott.es/barcelona/el-sabor-cubano/</loc></url>
+<url><loc>https://nott.es/barcelona/times-discoteca/</loc></url>
 <url><loc>https://nott.es/benidorm/</loc></url>
 <url><loc>https://nott.es/benidorm/penelope-beach-club/</loc></url>
 <url><loc>https://nott.es/benidorm/manhattan/</loc></url>
@@ -224,6 +225,7 @@
 <url><loc>https://nott.es/huelva/</loc></url>
 <url><loc>https://nott.es/huelva/theatre-social-club/</loc></url>
 <url><loc>https://nott.es/huelva/lux/</loc></url>
+<url><loc>https://nott.es/huelva/sala-bar-1900/</loc></url>
 <url><loc>https://nott.es/ibiza/</loc></url>
 <url><loc>https://nott.es/ibiza/hi-ibiza/</loc></url>
 <url><loc>https://nott.es/ibiza/unvrs/</loc></url>
@@ -373,6 +375,10 @@
 <url><loc>https://nott.es/madrid/cien-por-cien/</loc></url>
 <url><loc>https://nott.es/madrid/liberty-madrid/</loc></url>
 <url><loc>https://nott.es/madrid/el-pez-gato/</loc></url>
+<url><loc>https://nott.es/madrid/sala-uni/</loc></url>
+<url><loc>https://nott.es/madrid/chaman/</loc></url>
+<url><loc>https://nott.es/madrid/mokai-beach-club/</loc></url>
+<url><loc>https://nott.es/madrid/nuit/</loc></url>
 <url><loc>https://nott.es/malaga/</loc></url>
 <url><loc>https://nott.es/malaga/barsovia-club/</loc></url>
 <url><loc>https://nott.es/malaga/sala-paris-15/</loc></url>
@@ -399,6 +405,8 @@
 <url><loc>https://nott.es/malaga/bohemian-teatinos/</loc></url>
 <url><loc>https://nott.es/malaga/santorini-club-malaga/</loc></url>
 <url><loc>https://nott.es/malaga/el-kiosko-de-pedregalejo/</loc></url>
+<url><loc>https://nott.es/malaga/santa-rita-supperdisco/</loc></url>
+<url><loc>https://nott.es/malaga/theclub/</loc></url>
 <url><loc>https://nott.es/marbella/</loc></url>
 <url><loc>https://nott.es/marbella/joys-live/</loc></url>
 <url><loc>https://nott.es/marbella/la-habana-de-hemingway/</loc></url>
@@ -512,6 +520,8 @@
 <url><loc>https://nott.es/santander/summum/</loc></url>
 <url><loc>https://nott.es/santander/sala-kaya/</loc></url>
 <url><loc>https://nott.es/santander/pandora/</loc></url>
+<url><loc>https://nott.es/santander/kudeta/</loc></url>
+<url><loc>https://nott.es/santander/cambalache/</loc></url>
 <url><loc>https://nott.es/santiago-de-compostela/</loc></url>
 <url><loc>https://nott.es/santiago-de-compostela/riquela-club/</loc></url>
 <url><loc>https://nott.es/santiago-de-compostela/way-club/</loc></url>
@@ -556,6 +566,12 @@
 <url><loc>https://nott.es/sevilla/alameda-47/</loc></url>
 <url><loc>https://nott.es/sevilla/sala-hollander/</loc></url>
 <url><loc>https://nott.es/sevilla/sala-la2/</loc></url>
+<url><loc>https://nott.es/sevilla/embarcadero-de-triana/</loc></url>
+<url><loc>https://nott.es/sevilla/muelle-new-york/</loc></url>
+<url><loc>https://nott.es/sevilla/terraza-chile/</loc></url>
+<url><loc>https://nott.es/sevilla/manhattan-river-bar/</loc></url>
+<url><loc>https://nott.es/sevilla/terraza-bilindo/</loc></url>
+<url><loc>https://nott.es/sevilla/libano-terraza/</loc></url>
 <url><loc>https://nott.es/sitges/</loc></url>
 <url><loc>https://nott.es/sitges/uniq/</loc></url>
 <url><loc>https://nott.es/sitges/mambo/</loc></url>
@@ -634,5 +650,6 @@
 <url><loc>https://nott.es/zaragoza/sala-z/</loc></url>
 <url><loc>https://nott.es/zaragoza/daluxe/</loc></url>
 <url><loc>https://nott.es/zaragoza/gran-cafe-zaragozano/</loc></url>
+<url><loc>https://nott.es/zaragoza/dc9-night-club/</loc></url>
 </urlset>
 <!-- Guía de NOTT · generada desde herramientas/guia -->
