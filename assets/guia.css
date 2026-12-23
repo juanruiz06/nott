@@ -688,3 +688,28 @@ footer a:last-child {
 .indice:has(.categorias) + .lista {
   margin-top: 24px;
 }
+.resumen {
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+  max-width: 57ch;
+}
+.resumen div {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.resumen dt {
+  flex: 0 0 76px;
+  font-weight: 700;
+}
+.resumen dd {
+  margin: 0;
+  min-width: 0;
+  color: #39383d;
+}
+.revisado {
+  display: block;
+  margin-top: 10px;
+}
