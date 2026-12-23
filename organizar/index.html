@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vende las entradas de tu fiesta · NOTT</title>
+<meta name="description" content="Un enlace para vender las entradas de tu fiesta. Te pagan por Bizum o en mano, el dinero va directo a vosotros y en la puerta leéis los QR con el móvil.">
+<meta name="theme-color" content="#0c0a10">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://nott.es/organizar/">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOTT">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://nott.es/organizar/">
+<meta property="og:title" content="Vende las entradas de tu fiesta">
+<meta property="og:description" content="Sin perseguir capturas por WhatsApp. El dinero va directo a vosotros.">
+<meta property="og:image" content="https://nott.es/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NOTT","item":"https://nott.es/"},{"@type":"ListItem","position":2,"name":"Vende las entradas de tu fiesta","item":"https://nott.es/organizar/"}]}]}</script>
+<style>
+/* Mismos colores, letras y piezas que la portada (index.html). Van aquí para no tocar los estilos de la guía. */
+/* Fuentes de marca (subconjunto latin de Google Fonts, OFL), servidas desde aquí. */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600 700;font-display:swap;src:url('/assets/fonts/bricolage-latin.woff2') format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url('/assets/fonts/hanken-latin.woff2') format('woff2')}
+@font-face{font-family:'Hanken Fallback';src:local('Helvetica Neue'),local('Arial');size-adjust:98%;ascent-override:92%;descent-override:24%}
+
+:root{
+  --bg:#0c0a10;--bg-alt:#100d16;--surface:#17131f;--surface-2:#211b2c;
+  --line-subtle:#1f1a28;--line:#2b2436;--line-strong:#3b3348;
+  --fg:#f3eee6;--fg-2:#c9c2d0;--muted:#a9a1b4;--faint:#6c6478;
+  --gold:#f4b740;--gold-pressed:#e0a62f;--gold-soft:#241c10;--on-gold:#1a1206;
+  --ember:#ff4d6d;--ember-soft:#2a1119;--success:#58c9a0;
+  --sans:'Hanken Grotesk','Hanken Fallback',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --display:'Bricolage Grotesque','Hanken Grotesk',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.65,.3,.9);
+  --wrap:1152px;--gutter:24px;
+  color-scheme:dark
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.col{max-width:760px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:background .2s,border-color .2s,transform .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--on-gold)}
+.btn-gold:hover{background:var(--gold-pressed)}
+
+/* Cabecera */
+/* El cristal (backdrop-filter) solo con ratón: en Android deja la cabecera en blanco y
+   obliga a repintar todo lo de debajo en cada frame de scroll. En móvil, fondo casi opaco. */
+.top{position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(31,26,40,.6);background:rgba(12,10,16,.96)}
+@media (hover:hover) and (pointer:fine){.top{background:rgba(12,10,16,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.top nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand span{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.14em}
+.top .btn{min-height:38px;padding:8px 16px;font-size:14px}
+
+main a:not(.btn){color:var(--gold);text-underline-offset:3px}
+.hero{position:relative;overflow:hidden;padding-block:64px 72px}
+.glow{pointer-events:none;position:absolute;top:-200px;left:0;width:1000px;height:640px;border-radius:50%;opacity:.6;background:radial-gradient(closest-side,rgba(244,183,64,.2),rgba(244,183,64,.06) 50%,transparent)}
+.hero .wrap{position:relative}
+h1{font-size:clamp(2.05rem,7vw,4rem);line-height:1.04;max-width:15em}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{margin-top:20px;font-size:clamp(1.1rem,2.2vw,1.3rem);color:var(--fg-2);max-width:32em}
+.ctas{margin-top:30px}
+.nota{margin-top:14px;font-size:15px;color:var(--muted)}
+section{padding-block:56px}
+section+section{border-top:1px solid var(--line-subtle)}
+h2{font-size:clamp(1.8rem,4.6vw,2.6rem);line-height:1.08}
+h3{font-size:1.2rem;line-height:1.25}
+.pasos{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:28px;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:16px}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--on-gold);font:700 17px/1 var(--display)}
+.pasos p{margin-top:4px;color:var(--fg-2)}
+@media (min-width:860px){.pasos{grid-template-columns:1fr 1fr;gap:36px 56px}}
+.texto .precio{margin-top:24px;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,4vw,2rem);line-height:1.2;color:var(--gold)}
+.texto p{margin-top:14px;color:var(--fg-2)}
+.antes{margin:28px 0 0;display:grid;gap:24px}
+.antes dt{font-weight:700;font-size:1.08rem}
+.antes dd{margin:4px 0 0;color:var(--fg-2)}
+/* Preguntas */
+.faq{max-width:760px;margin:48px auto 0;display:grid;gap:12px}
+.faq details{border:1px solid var(--line);background:var(--surface);border-radius:18px;transition:border-color .2s}
+.faq details[open]{border-color:var(--line-strong)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:600;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';flex:none;width:12px;height:12px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq details p{padding:0 22px 20px;color:var(--muted)}
+
+.faq{margin-inline:0;margin-top:28px}
+.faq details p{color:var(--fg-2)}
+/* Pie */
+footer{margin-top:96px;border-top:1px solid var(--line-subtle);background:var(--bg-alt)}
+footer .cols{display:grid;gap:32px;padding-block:48px 32px}
+footer h4{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer ul a{color:var(--muted);text-decoration:none;font-size:15px}
+footer ul a:hover{color:var(--fg)}
+footer .about p{margin-top:12px;color:var(--muted);font-size:15px;max-width:22em}
+footer .legal{max-width:calc(var(--wrap) - 2*var(--gutter));margin-inline:auto;padding-inline:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px 36px;border-top:1px solid var(--line-subtle);font-size:13px;color:var(--faint)}
+@media (max-width:1199px){footer .legal{margin-inline:var(--gutter)}}
+@media (min-width:760px){footer .cols{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+
+footer{margin-top:24px}
+@media (max-width:520px){.ctas .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap" aria-label="Principal">
+    <a class="brand" href="/" aria-label="NOTT, inicio"><img src="/assets/img/icon.webp" alt="" width="30" height="30"><span>NOTT</span></a>
+    <a class="btn btn-gold" href="mailto:soporte@nott.es?subject=Quiero%20usarlo%20en%20mi%20fiesta&amp;body=Qu%C3%A9%20fiesta%20es%3A%0ACu%C3%A1ndo%20(vale%20%C2%ABa%C3%BAn%20no%20lo%20s%C3%A9%C2%BB)%3A%0ACu%C3%A1ntos%20ser%C3%A9is%3A%0AQui%C3%A9n%20vende%20las%20entradas%20(asociaci%C3%B3n%2C%20empresa%2C%20a%C3%BAn%20no%20lo%20s%C3%A9)%3A%0A">Escríbenos</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Vende las entradas de tu fiesta <em>sin perseguir capturas por WhatsApp</em></h1>
+      <p class="lead">Un enlace para vender. El dinero va directo a vosotros. En la puerta leéis los QR con el móvil.</p>
+      <div class="ctas"><a class="btn btn-gold" href="mailto:soporte@nott.es?subject=Quiero%20usarlo%20en%20mi%20fiesta&amp;body=Qu%C3%A9%20fiesta%20es%3A%0ACu%C3%A1ndo%20(vale%20%C2%ABa%C3%BAn%20no%20lo%20s%C3%A9%C2%BB)%3A%0ACu%C3%A1ntos%20ser%C3%A9is%3A%0AQui%C3%A9n%20vende%20las%20entradas%20(asociaci%C3%B3n%2C%20empresa%2C%20a%C3%BAn%20no%20lo%20s%C3%A9)%3A%0A">Quiero usarlo en mi fiesta</a></div>
+      <p class="nota">Se abre un correo a <a href="mailto:soporte@nott.es">soporte@nott.es</a>. Cuéntanos qué fiesta es, cuándo y cuántos seréis.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="como">
+    <div class="wrap">
+      <h2 id="como">Cómo va</h2>
+      <ol class="pasos">
+        <li><div><h3>Montáis la fiesta</h3><p>Ponéis quién vende, la fecha, el sitio, los precios y las plazas.</p></div></li>
+        <li><div><h3>Pasáis el enlace</h3><p>Vuestra gente compra sin bajarse nada. Os hace el Bizum y sube la captura, o dice que paga en mano.</p></div></li>
+        <li><div><h3>Miráis que ha llegado</h3><p>Lo comprobáis en el banco, dais el pago por bueno y le llega el QR al correo.</p></div></li>
+        <li><div><h3>Abrís la puerta</h3><p>Leéis los QR con el móvil y cada uno vale una vez. Si alguien no lo encuentra, lo buscáis por el nombre.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuesta">
+    <div class="wrap"><div class="col texto">
+      <h2 id="cuesta">Lo que cuesta</h2>
+      <p class="precio">Hoy, 0 €. Con Bizum y en mano.</p>
+      <p>Ni a vosotros ni a quien compra. El dinero va directo a vosotros: NOTT no lo toca.</p>
+      <p>Todavía no hay tarjeta. Cuando la haya y la activéis, nos pagaréis 0,50 € por cada entrada de pago vendida por el enlace, también con Bizum o en mano. Van dentro del precio que ve la gente: quien compra solo os paga a vosotros. Stripe os cobrará aparte su comisión.</p>
+    </div></div>
+  </section>
+
+  <section aria-labelledby="antes">
+    <div class="wrap"><div class="col">
+      <h2 id="antes">Antes de empezar, mira esto</h2>
+      <dl class="antes">
+        <div><dt>Quién vende</dt><dd>Una asociación, una empresa o un autónomo. Hacen falta su nombre legal, NIF, dirección, teléfono y correo, y los ve cualquiera que vaya a comprar. Si no tenéis nada de eso, cuéntanoslo antes de montarla.</dd></div>
+        <div><dt>El Bizum</dt><dd>Llega al móvil de una persona, y el de siempre es para pagos entre particulares. Quien vaya a cobrar pregunta antes a su banco si le pone pegas. Si se las pone, o si vende una empresa o un autónomo, por ahora se paga en mano: el enlace y los QR van igual.</dd></div>
+        <div><dt>Cuántos caben</dt><dd>Una persona puede recibir <a href="https://bizum.com/es/actualidad/limites-de-bizum/" rel="noopener">60 Bizum al mes</a>, contando los suyos. Contad con 50 compras. En una compra caben hasta 10 entradas. Si vais a pasaros, avisadnos antes.</dd></div>
+        <div><dt>Quién mira los pagos</dt><dd>No avisamos de cada Bizum: hay que entrar a verlo. Nadie recibe su entrada hasta que lo dais por bueno.</dd></div>
+        <div><dt>Las cuentas</dt><dd>Si vende una asociación, preguntad a su gestor cómo apuntar lo que entre en el móvil de una persona.</dd></div>
+        <div><dt>El sitio</dt><dd>La licencia, el seguro y el aforo son cosa vuestra. Si es en una sala, pedidle por escrito qué cubre.</dd></div>
+        <div><dt>La edad</dt><dd>Solo para mayores de 18.</dd></div>
+      </dl>
+    </div></div>
+  </section>
+
+  <section aria-labelledby="dudas">
+    <div class="wrap">
+      <h2 id="dudas">Preguntas</h2>
+      <div class="faq">
+        <details><summary>¿Nuestra gente tiene que bajarse la app?</summary><p>No. Compran desde el enlace y la entrada les llega al correo. No va en PDF ni en Wallet.</p></details>
+        <details><summary>¿Y si alguien reserva y no paga?</summary><p>Con Bizum, si no sube la captura en 10 minutos, su plaza vuelve a la venta. Si la sube o dice que paga en mano, la plaza queda guardada hasta que lo deis por bueno o lo rechacéis.</p></details>
+        <details><summary>¿Y si no hay cobertura en la puerta?</summary><p>Se sigue leyendo, si abristeis la puerta con cobertura antes de empezar.</p></details>
+        <details><summary>¿Y si se cancela?</summary><p>Avisamos por correo a quien compró. El dinero lo devolvéis vosotros, todo, en 14 días como mucho.</p></details>
+        <details><summary>¿Podemos tener RRPP?</summary><p>Sí. Cada uno tiene su enlace y veis cuánto ha vendido.</p></details>
+        <details><summary>¿Nos traéis gente?</summary><p>No. La gente la traéis vosotros. Nosotros ponemos la venta, las cuentas y la puerta.</p></details>
+        <details><summary>¿Quién lo usa ya?</summary><p>Es nuevo. Seréis de los primeros.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hablar">
+    <div class="wrap">
+      <h2 id="hablar">¿Montáis una?</h2>
+      <p class="lead">Aunque aún no haya fecha.</p>
+      <div class="ctas"><a class="btn btn-gold" href="mailto:soporte@nott.es?subject=Quiero%20usarlo%20en%20mi%20fiesta&amp;body=Qu%C3%A9%20fiesta%20es%3A%0ACu%C3%A1ndo%20(vale%20%C2%ABa%C3%BAn%20no%20lo%20s%C3%A9%C2%BB)%3A%0ACu%C3%A1ntos%20ser%C3%A9is%3A%0AQui%C3%A9n%20vende%20las%20entradas%20(asociaci%C3%B3n%2C%20empresa%2C%20a%C3%BAn%20no%20lo%20s%C3%A9)%3A%0A">Quiero usarlo en mi fiesta</a></div>
+      <p class="nota">Usamos tu correo solo para contestarte. Cómo cuidamos tus datos: <a href="/privacidad-entradas/">privacidad</a>. Las reglas para quien vende: <a href="/condiciones-del-panel/">condiciones</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div class="about">
+      <a class="brand" href="/"><img src="/assets/img/icon.webp" alt="" width="30" height="30" loading="lazy"><span>NOTT</span></a>
+      <p>La app para salir de noche con tus amigos. Hecha en Murcia.</p>
+    </div>
+    <div>
+      <h4>NOTT</h4>
+      <ul>
+        <li><a href="https://apps.apple.com/es/app/id6797049428">Descargar en la App Store</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.juanruiz.nox">Descargar en Google Play</a></li>
+        <li><a href="/salir/">Dónde salir</a></li>
+        <li><a href="/#locales">Para locales</a></li>
+        <li><a href="/soporte/">Soporte</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/privacidad/">Política de privacidad</a></li>
+        <li><a href="/terminos/">Términos y condiciones</a></li>
+        <li><a href="/condiciones-de-compra/">Compra de entradas</a></li>
+        <li><a href="/condiciones-del-panel/">Condiciones para organizadores</a></li>
+        <li><a href="/cookies/">Cookies</a></li>
+        <li><a href="/eliminar-cuenta/">Eliminar cuenta</a></li>
+        <li><a href="/seguridad-infantil/">Seguridad infantil</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:soporte@nott.es">soporte@nott.es</a></li>
+        <li><a href="mailto:privacidad@nott.es">privacidad@nott.es</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© 2026 NOTT</span>
+    <span>Solo para mayores de 18 años. Bebe con cabeza.</span>
+  </div>
+</footer>
+</body>
+</html>
