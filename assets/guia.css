@@ -219,10 +219,13 @@ h1 {
   font-size: 17px;
   color: #424046;
 }
-.direccion span {
+a.direccion span {
   text-decoration: underline;
   text-decoration-color: #c3c0c6;
   text-underline-offset: 4px;
+}
+.direccion + .texto {
+  margin-top: 24px;
 }
 .venta {
   margin: 30px 0 32px;
@@ -269,6 +272,8 @@ h1 {
 }
 small,
 .corregir {
+  display: inline-block;
+  padding: 8px 0;
   font-size: 14px;
   color: var(--secondary);
 }
@@ -433,7 +438,7 @@ footer a:last-child {
     object-position: center 44%;
   }
   figcaption {
-    font-size: 11px;
+    font-size: 12px;
     padding: 52px 14px 12px;
   }
   .tipo {
@@ -687,4 +692,29 @@ footer a:last-child {
 }
 .indice:has(.categorias) + .lista {
   margin-top: 24px;
+}
+.resumen {
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+  max-width: 57ch;
+}
+.resumen div {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.resumen dt {
+  flex: 0 0 76px;
+  font-weight: 700;
+}
+.resumen dd {
+  margin: 0;
+  min-width: 0;
+  color: #39383d;
+}
+.revisado {
+  display: block;
+  margin-top: 10px;
 }
