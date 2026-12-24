@@ -272,6 +272,8 @@ a.direccion span {
 }
 small,
 .corregir {
+  display: inline-block;
+  padding: 8px 0;
   font-size: 14px;
   color: var(--secondary);
 }
@@ -436,7 +438,7 @@ footer a:last-child {
     object-position: center 44%;
   }
   figcaption {
-    font-size: 11px;
+    font-size: 12px;
     padding: 52px 14px 12px;
   }
   .tipo {
