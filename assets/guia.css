@@ -718,3 +718,46 @@ footer a:last-child {
   display: block;
   margin-top: 10px;
 }
+
+/* Lo que se pregunta de una ciudad: qué abre un jueves, dónde hay tardeo, dónde suena algo en directo. */
+.preguntas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px 36px;
+  margin-top: 44px;
+}
+.preguntas h2 {
+  font-size: clamp(24px, 2.2vw, 30px);
+  margin-bottom: 8px;
+}
+.preguntas p {
+  margin: 0 0 16px;
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.preguntas .resumen {
+  margin: 0;
+}
+.preguntas .resumen dt {
+  flex-basis: 116px;
+}
+.preguntas dt a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #c3c0c6;
+}
+.preguntas summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preguntas summary svg {
+  transform: rotate(135deg);
+}
+.preguntas [open] summary svg {
+  transform: rotate(-45deg);
+}
