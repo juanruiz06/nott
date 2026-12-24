@@ -219,10 +219,13 @@ h1 {
   font-size: 17px;
   color: #424046;
 }
-.direccion span {
+a.direccion span {
   text-decoration: underline;
   text-decoration-color: #c3c0c6;
   text-underline-offset: 4px;
+}
+.direccion + .texto {
+  margin-top: 24px;
 }
 .venta {
   margin: 30px 0 32px;
