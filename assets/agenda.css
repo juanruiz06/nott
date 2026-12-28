@@ -1,0 +1,503 @@
+/* La agenda, la portada y las páginas por tema. Usa los colores y las letras de guia.css. */
+[hidden] {
+  display: none !important;
+}
+.agenda,
+.preguntas,
+.comparar,
+.ciudades-lista {
+  margin-top: 56px;
+}
+.agenda ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.temas,
+.dias,
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.temas {
+  margin-top: 24px;
+}
+.temas a,
+.filtros button,
+.filtros a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #cfcdd2;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.dias {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(var(--edge) * -1);
+  padding: 4px var(--edge);
+}
+.dias button {
+  flex: none;
+  width: 62px;
+  height: 68px;
+  border: 1px solid #cfcdd2;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.dias b {
+  display: block;
+  font-size: 21px;
+  line-height: 1.15;
+}
+.dias button:hover,
+.filtros button:hover,
+.filtros a:hover,
+.temas a:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+.agenda [aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.agenda .filtros {
+  margin-top: 12px;
+}
+.dia {
+  margin-top: 30px;
+  scroll-margin-top: 20px;
+}
+.dia h3 {
+  margin-bottom: 18px;
+}
+.dia ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 40px;
+}
+.cita {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cita .arte {
+  flex: 0 0 92px;
+  aspect-ratio: 0.9;
+  margin: 0;
+  border-radius: 12px;
+  font-size: 2rem;
+}
+.cita > div:not(.arte) {
+  flex: 1;
+  min-width: 0;
+}
+h4 {
+  margin: 0;
+  font: 800 21px/1.1 var(--display);
+  letter-spacing: -0.034em;
+  overflow-wrap: anywhere;
+}
+.cita span,
+.sitio-fila span {
+  display: block;
+  margin-top: 4px;
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.cita b,
+.carril b {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.cita span a {
+  text-decoration: underline;
+  text-decoration-color: #c3c0c6;
+  text-underline-offset: 3px;
+}
+.pedir {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--gold);
+  font-weight: 700;
+  font-size: 16px;
+}
+.pedir:hover {
+  background: #ffcb54;
+  text-decoration: none;
+}
+.agenda > ul .cita,
+.agenda details .cita {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.agenda + .categorias {
+  margin-top: 56px;
+}
+.categorias + .lista {
+  margin-top: 24px;
+}
+
+.preguntas,
+.con {
+  max-width: 65ch;
+}
+.preguntas h3 {
+  font:
+    700 19px/1.35 Hanken,
+    sans-serif;
+  letter-spacing: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.preguntas p {
+  margin: 4px 0 18px;
+  color: #39383d;
+}
+.preguntas + .temas {
+  margin-top: 40px;
+}
+.sitio-fila {
+  display: flex;
+  gap: 22px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.sitio-fila .arte {
+  align-self: flex-start;
+  flex: 0 0 200px;
+  aspect-ratio: 1.3;
+  margin: 0;
+  font-size: 3rem;
+}
+.sitio-fila dl {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+.sitio-fila dl div {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+.sitio-fila dt {
+  flex: 0 0 60px;
+  font-weight: 700;
+}
+.sitio-fila dd {
+  margin: 0;
+  color: #39383d;
+}
+.evento {
+  max-width: 760px;
+}
+.con {
+  font-size: 19px;
+  color: #39383d;
+}
+.pasada {
+  margin-block: 18px 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fff1d1;
+}
+.pasada a,
+.resumen a {
+  text-decoration: underline;
+}
+
+.portada h1 {
+  margin-bottom: 14px;
+}
+.buscar {
+  position: relative;
+  max-width: 620px;
+  margin-top: 26px;
+}
+.buscar > svg {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 24px;
+  height: 24px;
+}
+.buscar label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.buscar input {
+  width: 100%;
+  height: 60px;
+  padding: 0 18px 0 54px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+.buscar input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 0;
+}
+.buscar ul {
+  position: absolute;
+  z-index: 2;
+  inset: 66px 0 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 14px 40px #13121629;
+}
+.buscar ul:empty {
+  display: none;
+}
+.buscar li a,
+.aviso {
+  display: block;
+  padding: 12px 18px;
+  font-weight: 700;
+}
+.buscar li + li {
+  border-top: 1px solid var(--line);
+}
+.buscar li a:hover,
+.buscar li a:focus-visible {
+  background: #f5f4f5;
+  text-decoration: none;
+  outline-offset: -3px;
+}
+.buscar li span {
+  display: block;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.portada .filtros {
+  margin-top: 14px;
+}
+.filtros svg {
+  width: 17px;
+}
+.titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.titulo a {
+  flex: none;
+  font-weight: 700;
+  padding: 10px 0;
+}
+.carril {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  margin-inline: calc(var(--edge) * -1);
+  padding: 4px var(--edge) 18px;
+}
+.carril .tarjeta {
+  position: relative;
+  flex: 0 0 236px;
+  scroll-snap-align: start;
+}
+.carril .arte {
+  aspect-ratio: 0.95;
+  margin-bottom: 12px;
+}
+.carril h3 {
+  font-size: 21px;
+}
+.carril em {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--gold);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+.carril em span {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+}
+.planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.planes a {
+  display: flex;
+  align-items: flex-end;
+  min-height: 96px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--gold);
+  font: 800 23px/1 var(--display);
+  letter-spacing: -0.034em;
+}
+.planes .azul {
+  background: #c1e3ff;
+}
+.planes .rosa {
+  background: #ffd9cd;
+}
+.planes .lila {
+  background: #d3c6ff;
+}
+.ciudades-lista nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.ciudades-lista a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ciudades-lista a span {
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.meses button {
+  text-transform: capitalize;
+}
+.agenda summary,
+.ciudades-lista summary {
+  width: fit-content;
+  margin: 18px 0;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+summary:focus-visible {
+  outline: 3px solid #6950ba;
+  outline-offset: 4px;
+}
+
+@media (max-width: 740px) {
+  .agenda,
+  .preguntas,
+  .comparar,
+  .ciudades-lista,
+  .agenda + .categorias {
+    margin-top: 40px;
+  }
+  .temas a,
+  .filtros button,
+  .filtros a {
+    padding: 0 13px;
+    font-size: 15px;
+  }
+  .agenda .meses {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 4px var(--edge);
+  }
+  .meses button {
+    flex: none;
+  }
+  .dia ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cita {
+    flex-wrap: wrap;
+    gap: 0 14px;
+    position: relative;
+    align-items: flex-start;
+  }
+  .cita .arte {
+    flex-basis: 84px;
+  }
+  .cita:has(.pedir) b {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 112px;
+  }
+  .pedir {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0 13px;
+    font-size: 15px;
+  }
+  .agenda > ul .pedir,
+  .agenda details .pedir {
+    bottom: 16px;
+  }
+  h4 {
+    font-size: 19px;
+  }
+  .cita span,
+  .cita b,
+  .sitio-fila span,
+  .sitio-fila dl {
+    font-size: 15px;
+  }
+  .sitio-fila {
+    gap: 14px;
+  }
+  .sitio-fila .arte {
+    flex-basis: 84px;
+    aspect-ratio: 1;
+  }
+  .carril .tarjeta {
+    flex-basis: 212px;
+  }
+  .planes {
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    gap: 8px;
+  }
+  .planes a {
+    min-height: 72px;
+    padding: 12px;
+    font-size: 18px;
+  }
+  .ciudades-lista nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Guía de NOTT · generada desde herramientas/guia */
