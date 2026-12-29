@@ -67,7 +67,8 @@ document.write('<meta name="apple-itunes-app" content="app-id=6797049428, app-ar
 NottPuente.init({
   path:function(param,ok){
     var i=ok(param('i'),NottPuente.ID);
-    return i?'venue/'+encodeURIComponent(i):'';
+    var d=ok(param('d'),/^\d{4}-\d{2}-\d{2}$/);
+    return i?'venue/'+encodeURIComponent(i)+(d?'?date='+d:''):'';
   }
 });
 </script>
