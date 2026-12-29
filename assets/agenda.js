@@ -10,6 +10,14 @@ const cercanos = { [hoy]: 'Hoy', [dia(1)]: 'Mañana' };
 for (const e of document.querySelectorAll('[data-dia]')) if (e.dataset.dia < hoy) e.remove();
 for (const e of document.querySelectorAll('[data-agenda]'))
   if (!e.querySelector('[data-dia]')) e.remove();
+// En una sala, lo de «Ver más» sube al hueco de lo que ya ha pasado.
+for (const mas of document.querySelectorAll('[data-agenda] > details')) {
+  const lista = mas.previousElementSibling;
+  const resto = [...mas.querySelectorAll('li')];
+  lista.append(...resto.splice(0, 8 - lista.children.length));
+  if (resto.length) mas.querySelector('summary').textContent = `Ver ${resto.length} más`;
+  else mas.remove();
+}
 for (const e of document.querySelectorAll('[data-fecha]')) {
   const cerca = cercanos[e.dataset.fecha];
   if (cerca && 'corta' in e.dataset) e.textContent = cerca;
