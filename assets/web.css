@@ -1,0 +1,674 @@
+/* Los colores y las letras de la app 2.0 (app/movil/src/theme/tokens.ts). Un solo oro por pantalla: la acción. */
+@font-face {
+  font-family: Fraunces;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/assets/fonts/fraunces.woff2') format('woff2');
+}
+@font-face {
+  font-family: Schibsted;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/schibsted.woff2') format('woff2');
+}
+
+:root {
+  --fondo: #0b0a0e;
+  --capa: #15121a;
+  --alta: #1f1b26;
+  --boton: #2a2532;
+  --texto: #f4efe7;
+  --apagado: #b5adbf;
+  --oro: #f2b544;
+  --sobre-oro: #1a1206;
+  --linea: rgb(255 255 255 / 14%);
+  --margen: 20px;
+  --titulo: Fraunces, Georgia, serif;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  background: var(--fondo);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  color: var(--texto);
+  font:
+    400 17px/1.45 Schibsted,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+dd,
+.semana,
+.sitios b {
+  font-family: var(--titulo);
+  font-variation-settings:
+    'opsz' 60,
+    'SOFT' 50;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+h2 {
+  font-size: clamp(38px, 4.4vw, 60px);
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:is(dd, .texto, footer p) a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+img,
+video {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  left: 0;
+  padding: 18px var(--margen);
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 3;
+}
+header nav a {
+  font-size: 16px;
+  padding: 10px 0;
+}
+.marca {
+  align-items: center;
+  display: flex;
+  font-size: 19px;
+  font-weight: 600;
+  gap: 9px;
+}
+main,
+article {
+  display: grid;
+  gap: 72px;
+  grid-template-columns: minmax(0, 1fr);
+}
+main {
+  padding-bottom: 80px;
+}
+:where(main, article) > section:not(.ciudad),
+.abre {
+  padding: 0 var(--margen);
+}
+section[id] {
+  scroll-margin-top: 24px;
+}
+footer {
+  border-top: 1px solid var(--linea);
+  color: var(--apagado);
+  display: grid;
+  font-size: 15px;
+  gap: 14px;
+  padding: 32px var(--margen) 48px;
+}
+footer p {
+  max-width: 78ch;
+}
+footer :is(a, time) {
+  color: var(--texto);
+}
+/* La casilla que pone guia.js, del repo de la web, debajo del pie. */
+.estadisticas {
+  color: var(--apagado);
+  font-size: 14px;
+  padding: 0 var(--margen) 32px;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+footer nav a {
+  padding: 6px 0;
+}
+
+/* Un solo oro por pantalla: comprar, buscar o descargar. */
+.boton,
+.suave {
+  align-items: center;
+  background: var(--boton);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 18px;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 32px;
+  white-space: nowrap;
+}
+.boton {
+  background: var(--oro);
+  color: var(--sobre-oro);
+}
+
+/* La ciudad de noche, detrás de todo lo ancho */
+.ciudad {
+  overflow: clip;
+  padding: 76px var(--margen) 0;
+  position: relative;
+}
+.ciudad > :not(.paisaje) {
+  position: relative;
+}
+.paisaje {
+  container-type: size;
+  inset: 0;
+  overflow: clip;
+  position: absolute;
+}
+.paisaje::after {
+  background: linear-gradient(
+    rgb(11 10 14 / 74%),
+    rgb(11 10 14 / 58%) 34%,
+    rgb(11 10 14 / 0) 50%,
+    rgb(11 10 14 / 0) 80%,
+    var(--fondo)
+  );
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+/* Ocupa el hueco entero sin deformarse, y lo que lleva encima se mueve con ella. Sin `translate`, que dejaría los
+   carteles debajo de la sombra. */
+.vista {
+  aspect-ratio: var(--forma);
+  left: calc(50% - var(--ancho) / 2);
+  position: absolute;
+  top: calc(50% - var(--ancho) / var(--forma) / 2);
+  width: var(--ancho);
+  --ancho: max(100cqw, 100cqh * var(--forma));
+  --forma: calc(780 / 1280);
+}
+.vista :is(img, video) {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+.ambiente {
+  background: var(--alta) center / cover;
+}
+.rotulo {
+  container-type: inline-size;
+  min-height: 560px;
+}
+.rotulo h1 {
+  font-size: calc(min(192cqw, 1120px) / var(--n));
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  margin-left: -0.03em;
+  text-shadow: 0 2px 40px rgb(11 10 14 / 45%);
+}
+.rotulo > p {
+  font-size: 18px;
+  margin-top: 14px;
+  max-width: 46ch;
+  text-shadow:
+    0 0 3px rgb(11 10 14 / 80%),
+    0 0 20px rgb(11 10 14 / 95%);
+  width: fit-content;
+}
+/* Un velo que sigue al texto, para que se lea aunque caiga sobre lo más claro de la imagen. */
+.rotulo > p:not(.miga) {
+  background: rgb(11 10 14 / 50%);
+  box-shadow: 0 0 16px 12px rgb(11 10 14 / 50%);
+}
+.rotulo > .miga {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.miga a {
+  display: inline-block;
+  padding: 4px 0;
+}
+.rotulo > .chips,
+.rotulo > [data-buscador] {
+  margin-top: 26px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips > * {
+  background: rgb(42 37 50 / 88%);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 11px 18px;
+}
+.chips :is([aria-pressed='true'], [aria-current]) {
+  background: var(--texto);
+  color: var(--fondo);
+}
+.meses {
+  margin-top: 20px;
+}
+
+/* Cuándo abre y dónde se compra. Sube sobre la ciudad, y ella le deja el sitio. */
+article > .ciudad {
+  padding-bottom: 40px;
+}
+.abre {
+  display: grid;
+  gap: 18px;
+  margin-top: -96px;
+  position: relative;
+}
+.abre > p {
+  font-size: 19px;
+}
+.pasada a {
+  text-decoration: underline;
+}
+.semana {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(7, 1fr);
+}
+.semana span {
+  align-items: center;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--linea);
+  color: #8d849a;
+  display: flex;
+  font-size: 24px;
+  height: 58px;
+  justify-content: center;
+}
+.semana .si {
+  background: var(--texto);
+  box-shadow: none;
+  color: var(--fondo);
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.abre .acciones > * {
+  flex: 1;
+}
+
+/* Lo que hay que saber */
+.datos,
+.sitios,
+.preguntas h2,
+.fechas {
+  margin-top: 20px;
+}
+.preguntas h2 {
+  margin: 0 0 20px;
+}
+.datos > div {
+  border-top: 1px solid var(--linea);
+  display: grid;
+  gap: 4px 20px;
+  grid-template-columns: 100px minmax(0, 1fr);
+  padding: 18px 0;
+}
+dt {
+  color: var(--apagado);
+  padding-top: 3px;
+}
+dd {
+  font-size: 23px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.texto {
+  color: #d8d0de;
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  max-width: 62ch;
+}
+details {
+  border-top: 1px solid var(--linea);
+}
+summary {
+  align-items: baseline;
+  cursor: pointer;
+  display: flex;
+  font-size: 18px;
+  font-weight: 600;
+  gap: 16px;
+  justify-content: space-between;
+  list-style: none;
+  padding: 20px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  color: var(--apagado);
+  content: '+';
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+}
+[open] > summary::after {
+  content: '–';
+}
+summary h3 {
+  font-size: 23px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+details > p {
+  color: #d8d0de;
+  max-width: 62ch;
+  padding-bottom: 22px;
+}
+.galeria {
+  display: flex;
+  gap: 10px;
+  margin: 20px calc(var(--margen) * -1) 0;
+  overflow-x: auto;
+  padding: 0 var(--margen);
+}
+.galeria figure {
+  flex: none;
+  max-width: 88vw;
+}
+.galeria img {
+  border-radius: 20px;
+  max-height: 420px;
+  width: auto;
+}
+figcaption {
+  color: var(--apagado);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.sitios a {
+  border-top: 1px solid var(--linea);
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+}
+.sitios b {
+  font-size: 30px;
+}
+.sitios span {
+  color: var(--apagado);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.ciudades {
+  color: var(--apagado);
+  columns: 150px;
+  margin-top: 18px;
+}
+.ciudades a {
+  display: block;
+  padding: 7px 0;
+}
+
+/* Fechas anunciadas por las salas */
+.fechas li {
+  align-items: center;
+  border-top: 1px solid var(--linea);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  padding: 16px 0;
+}
+.fechas time {
+  color: var(--apagado);
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+}
+.fechas time b {
+  color: var(--texto);
+  display: block;
+  font: 500 28px/1.1 var(--titulo);
+}
+.fechas h3 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.fechas span {
+  color: var(--apagado);
+  display: block;
+  font-size: 15px;
+}
+.fechas .sala {
+  font-weight: 600;
+}
+.fechas :is(.boton, .suave) {
+  font-size: 15px;
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+/* Buscar */
+[data-buscador] {
+  max-width: 760px;
+  min-height: 60px;
+}
+.buscar {
+  align-items: center;
+  background: var(--texto);
+  border-radius: 999px;
+  color: #5d5348;
+  display: flex;
+  height: 60px;
+  padding: 0 7px 0 20px;
+}
+.buscar:focus-within {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+}
+.buscar svg {
+  flex: none;
+}
+.buscar input {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--sobre-oro);
+  color-scheme: light;
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  height: 100%;
+  min-width: 0;
+  outline: 0;
+  padding: 0 8px 0 10px;
+}
+.buscar input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+.buscar button {
+  background: var(--sobre-oro);
+  border-radius: 999px;
+  color: var(--texto);
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+  height: 46px;
+  padding: 0 16px;
+}
+.hallazgos {
+  background: var(--fondo);
+  border-radius: 24px;
+  margin-top: 12px;
+}
+.hallazgos li:last-child > * {
+  border: 0;
+}
+.hallazgos :is(a, .aviso) {
+  border-bottom: 1px solid var(--linea);
+  display: block;
+  font-weight: 600;
+  padding: 13px 20px;
+}
+.hallazgos span {
+  color: var(--apagado);
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+}
+.mia {
+  display: inline-block;
+  font-weight: 600;
+  padding: 14px 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+dialog {
+  background: var(--fondo);
+  border: 0;
+  color: inherit;
+  height: 100dvh;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  padding: 76px var(--margen) var(--margen);
+  width: 100%;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 64%);
+}
+.cerrar {
+  background: none;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 6px;
+  position: absolute;
+  right: var(--margen);
+  top: 16px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --margen: max(clamp(40px, 5vw, 88px), (100vw - 1440px) / 2);
+  }
+  header {
+    padding-block: 26px;
+  }
+  main,
+  article {
+    gap: 110px;
+  }
+  main {
+    padding-bottom: 120px;
+  }
+  .ciudad {
+    padding-top: 120px;
+  }
+  .vista {
+    --forma: calc(1600 / 844);
+  }
+  .ambiente {
+    background-image: var(--ancha);
+  }
+  .paisaje::after {
+    background:
+      linear-gradient(rgb(11 10 14 / 0) 80%, var(--fondo)),
+      linear-gradient(90deg, rgb(11 10 14 / 82%), rgb(11 10 14 / 0) 58%),
+      linear-gradient(rgb(11 10 14 / 62%), rgb(11 10 14 / 0) 42%);
+  }
+  .rotulo {
+    max-width: 780px;
+    min-height: 480px;
+  }
+  .rotulo > p {
+    font-size: 21px;
+  }
+  .rotulo > p:not(.miga) {
+    max-width: 30ch;
+  }
+  /* En el ordenador, cuándo abre va encima de la ciudad. */
+  article > .ciudad,
+  article > .abre {
+    grid-area: 1 / 1;
+  }
+  article > .ciudad {
+    padding-bottom: 300px;
+  }
+  article > .ciudad .rotulo {
+    min-height: 340px;
+  }
+  article > .abre {
+    align-self: end;
+    margin: 0;
+    padding-bottom: 64px;
+    width: calc(440px + var(--margen));
+    padding-right: 0;
+  }
+  .datos,
+  .sitios {
+    column-gap: clamp(48px, 7vw, 120px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .datos > div {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+  .sitios a {
+    height: 100%;
+    padding: 22px 0;
+  }
+  .sitios b {
+    font-size: 36px;
+  }
+  dialog {
+    border-radius: 28px;
+    height: auto;
+    margin: 12vh auto auto;
+    max-width: 720px;
+    min-height: 420px;
+  }
+}
+/* Guía de NOTT · generada desde herramientas/guia */
