@@ -1,30 +1,26 @@
-/* Los colores y las letras de la app 2.0 (app/movil/src/theme/tokens.ts). Un solo oro por pantalla: la acción. */
+/* La guía: fondo claro, un dibujo o una foto de cada sitio y lo que hay que saber, arriba. Un solo oro: la acción. */
 @font-face {
-  font-family: Fraunces;
-  font-weight: 500 600;
+  font-family: Bricolage;
+  font-weight: 600 800;
   font-display: swap;
-  src: url('/assets/fonts/fraunces.woff2') format('woff2');
+  src: url('/assets/fonts/bricolage-latin.woff2') format('woff2');
 }
 @font-face {
-  font-family: Schibsted;
+  font-family: Hanken;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/assets/fonts/schibsted.woff2') format('woff2');
+  src: url('/assets/fonts/hanken-latin.woff2') format('woff2');
 }
 
 :root {
-  --fondo: #0b0a0e;
-  --capa: #15121a;
-  --alta: #1f1b26;
-  --boton: #2a2532;
-  --texto: #f4efe7;
-  --apagado: #b5adbf;
-  --oro: #f2b544;
-  --sobre-oro: #1a1206;
-  --linea: rgb(255 255 255 / 14%);
-  --margen: 20px;
-  --titulo: Fraunces, Georgia, serif;
-  color-scheme: dark;
+  --tinta: #131216;
+  --apagado: #5d5b62;
+  --linea: #e7e6e5;
+  --suave: #f4f3f1;
+  --oro: #ffbf35;
+  --titulo: Bricolage, Hanken, sans-serif;
+  --margen: max(20px, (100vw - 1180px) / 2);
+  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -34,14 +30,13 @@
   display: none !important;
 }
 html {
-  background: var(--fondo);
-  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 body {
-  color: var(--texto);
+  background: #fff;
+  color: var(--tinta);
   font:
-    400 17px/1.45 Schibsted,
+    400 17px/1.5 Hanken,
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -50,20 +45,21 @@ body {
 h1,
 h2,
 h3,
-dd,
-.semana,
+.marca,
 .sitios b {
   font-family: var(--titulo);
-  font-variation-settings:
-    'opsz' 60,
-    'SOFT' 50;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.034em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(46px, 7vw, 88px);
+  letter-spacing: -0.038em;
+  text-wrap: balance;
 }
 h2 {
-  font-size: clamp(38px, 4.4vw, 60px);
-  text-wrap: balance;
+  font-size: clamp(30px, 3.4vw, 44px);
 }
 p {
   text-wrap: pretty;
@@ -72,13 +68,14 @@ a {
   color: inherit;
   text-decoration: none;
 }
-:is(dd, .texto, footer p) a {
+:is(dd, footer p, .tipo, .pasada) a {
   text-decoration: underline;
+  text-decoration-color: #aaa7ae;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 4px;
 }
 :focus-visible {
-  outline: 2px solid var(--texto);
+  outline: 3px solid var(--tinta);
   outline-offset: 3px;
 }
 ul {
@@ -86,10 +83,9 @@ ul {
   padding: 0;
 }
 img,
-video {
+svg {
   display: block;
-  height: auto;
-  max-width: 100%;
+  flex: none;
 }
 button {
   background: none;
@@ -97,45 +93,56 @@ button {
   color: inherit;
   cursor: pointer;
   font: inherit;
+  padding: 0;
 }
 
 header {
   align-items: center;
+  border-bottom: 1px solid var(--linea);
   display: flex;
   justify-content: space-between;
-  left: 0;
-  padding: 18px var(--margen);
-  position: absolute;
-  right: 0;
-  top: 0;
-  z-index: 3;
+  min-height: 68px;
+  padding: 0 var(--margen);
+}
+header nav {
+  align-items: center;
+  display: flex;
+  gap: 8px;
 }
 header nav a {
-  font-size: 16px;
-  padding: 10px 0;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+header .app {
+  background: var(--tinta);
+  border-radius: 40px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 15px;
+  white-space: nowrap;
+}
+.app svg {
+  width: 16px;
 }
 .marca {
   align-items: center;
   display: flex;
-  font-size: 19px;
-  font-weight: 600;
-  gap: 9px;
-}
-main,
-article {
-  display: grid;
-  gap: 72px;
-  grid-template-columns: minmax(0, 1fr);
+  font-size: 27px;
+  gap: 5px;
 }
 main {
-  padding-bottom: 80px;
+  padding: 0 var(--margen) 32px;
 }
-:where(main, article) > section:not(.ciudad),
-.abre {
-  padding: 0 var(--margen);
-}
-section[id] {
-  scroll-margin-top: 24px;
+main section {
+  border-top: 1px solid var(--linea);
+  margin-top: 48px;
+  padding-top: 28px;
 }
 footer {
   border-top: 1px solid var(--linea);
@@ -143,19 +150,7 @@ footer {
   display: grid;
   font-size: 15px;
   gap: 14px;
-  padding: 32px var(--margen) 48px;
-}
-footer p {
-  max-width: 78ch;
-}
-footer :is(a, time) {
-  color: var(--texto);
-}
-/* La casilla que pone guia.js, del repo de la web, debajo del pie. */
-.estadisticas {
-  color: var(--apagado);
-  font-size: 14px;
-  padding: 0 var(--margen) 32px;
+  padding: 28px var(--margen) 40px;
 }
 footer nav {
   display: flex;
@@ -165,223 +160,158 @@ footer nav {
 footer nav a {
   padding: 6px 0;
 }
+/* La casilla que pone guia.js, del repo de la web, debajo del pie. */
+.estadisticas {
+  color: var(--apagado);
+  font-size: 14px;
+  padding: 0 var(--margen) 32px;
+}
 
-/* Un solo oro por pantalla: comprar, buscar o descargar. */
-.boton,
-.suave {
+/* La hoja de un local o de una fiesta */
+.camino {
   align-items: center;
-  background: var(--boton);
-  border-radius: 999px;
-  display: inline-flex;
-  font-size: 18px;
+  display: flex;
+  font-size: 15px;
   font-weight: 600;
-  justify-content: center;
-  min-height: 58px;
-  padding: 0 32px;
-  white-space: nowrap;
+  justify-content: space-between;
+  min-height: 52px;
 }
-.boton {
-  background: var(--oro);
-  color: var(--sobre-oro);
+.camino > * {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+  min-height: 44px;
 }
-
-/* La ciudad de noche, detrás de todo lo ancho */
-.ciudad {
-  overflow: clip;
-  padding: 76px var(--margen) 0;
+.camino svg {
+  width: 18px;
+}
+.hoja {
+  display: grid;
+  gap: 20px;
+}
+.hoja figure {
+  aspect-ratio: 1 / 1.02;
+  background: #1c1018;
+  border-radius: 16px;
+  overflow: hidden;
   position: relative;
 }
-.ciudad > :not(.paisaje) {
-  position: relative;
-}
-.paisaje {
-  container-type: size;
-  inset: 0;
-  overflow: clip;
-  position: absolute;
-}
-.paisaje::after {
-  background: linear-gradient(
-    rgb(11 10 14 / 74%),
-    rgb(11 10 14 / 58%) 34%,
-    rgb(11 10 14 / 0) 50%,
-    rgb(11 10 14 / 0) 80%,
-    var(--fondo)
-  );
-  content: '';
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-}
-/* Ocupa el hueco entero sin deformarse, y lo que lleva encima se mueve con ella. Sin `translate`, que dejaría los
-   carteles debajo de la sombra. */
-.vista {
-  aspect-ratio: var(--forma);
-  left: calc(50% - var(--ancho) / 2);
-  position: absolute;
-  top: calc(50% - var(--ancho) / var(--forma) / 2);
-  width: var(--ancho);
-  --ancho: max(100cqw, 100cqh * var(--forma));
-  --forma: calc(780 / 1280);
-}
-.vista :is(img, video) {
+.hoja figure img {
   height: 100%;
-  inset: 0;
   object-fit: cover;
-  position: absolute;
+  object-position: center 36%;
   width: 100%;
 }
-.ambiente {
-  background: var(--alta) center / cover;
+.hoja figcaption {
+  background: linear-gradient(transparent, rgb(0 0 0 / 65%));
+  color: #fff;
+  font-size: 12px;
+  inset: auto 0 0;
+  padding: 48px 18px 14px;
+  position: absolute;
 }
-.rotulo {
+/* Una foto suya se ve entera. */
+.hoja .foto {
+  align-self: start;
+  aspect-ratio: auto;
+}
+.foto img {
+  height: auto;
+}
+.ficha {
   container-type: inline-size;
-  min-height: 560px;
+  min-width: 0;
 }
-.rotulo h1 {
-  font-size: calc(min(192cqw, 1120px) / var(--n));
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  margin-left: -0.03em;
-  text-shadow: 0 2px 40px rgb(11 10 14 / 45%);
+.ficha h1 {
+  font-size: clamp(34px, calc(175cqw / var(--n)), 104px);
+  letter-spacing: -0.03em;
+  margin: 4px 0 16px;
 }
-.rotulo > p {
-  font-size: 18px;
-  margin-top: 14px;
-  max-width: 46ch;
-  text-shadow:
-    0 0 3px rgb(11 10 14 / 80%),
-    0 0 20px rgb(11 10 14 / 95%);
-  width: fit-content;
-}
-/* Un velo que sigue al texto, para que se lea aunque caiga sobre lo más claro de la imagen. */
-.rotulo > p:not(.miga) {
-  background: rgb(11 10 14 / 50%);
-  box-shadow: 0 0 16px 12px rgb(11 10 14 / 50%);
-}
-.rotulo > .miga {
-  font-size: 15px;
-  margin: 0 0 6px;
-}
-.miga a {
-  display: inline-block;
-  padding: 4px 0;
-}
-.rotulo > .chips,
-.rotulo > [data-buscador] {
-  margin-top: 26px;
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chips > * {
-  background: rgb(42 37 50 / 88%);
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 600;
-  padding: 11px 18px;
-}
-.chips :is([aria-pressed='true'], [aria-current]) {
-  background: var(--texto);
-  color: var(--fondo);
-}
-.meses {
-  margin-top: 20px;
-}
-
-/* Cuándo abre y dónde se compra. Sube sobre la ciudad, y ella le deja el sitio. */
-article > .ciudad {
-  padding-bottom: 40px;
-}
-.abre {
-  display: grid;
-  gap: 18px;
-  margin-top: -96px;
-  position: relative;
-}
-.abre > p {
-  font-size: 19px;
-}
-.pasada a {
-  text-decoration: underline;
+.tipo {
+  color: var(--apagado);
 }
 .semana {
-  display: grid;
-  gap: 6px;
-  grid-template-columns: repeat(7, 1fr);
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
 }
 .semana span {
-  align-items: center;
-  border-radius: 16px;
-  box-shadow: inset 0 0 0 1px var(--linea);
-  color: #8d849a;
-  display: flex;
-  font-size: 24px;
-  height: 58px;
-  justify-content: center;
+  background: var(--suave);
+  border-radius: 12px;
+  color: #77747c;
+  flex: 1;
+  font: 700 17px/44px var(--titulo);
+  max-width: 46px;
+  text-align: center;
 }
 .semana .si {
-  background: var(--texto);
-  box-shadow: none;
-  color: var(--fondo);
+  background: var(--tinta);
+  color: #fff;
+}
+.cuando {
+  font-size: 18px;
+  font-weight: 600;
 }
 .acciones {
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
-}
-.abre .acciones > * {
-  flex: 1;
-}
-
-/* Lo que hay que saber */
-.datos,
-.sitios,
-.preguntas h2,
-.fechas {
   margin-top: 20px;
 }
-.preguntas h2 {
-  margin: 0 0 20px;
+.boton,
+.suave {
+  align-items: center;
+  background: var(--suave);
+  border-radius: 14px;
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.acciones .boton {
+  flex: 1;
+}
+.acciones .boton:first-child {
+  background: var(--oro);
+}
+.datos {
+  border-top: 1px solid var(--linea);
+  margin-top: 24px;
 }
 .datos > div {
-  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
   display: grid;
-  gap: 4px 20px;
-  grid-template-columns: 100px minmax(0, 1fr);
-  padding: 18px 0;
+  gap: 16px;
+  grid-template-columns: 86px minmax(0, 1fr);
+  padding: 12px 0;
 }
 dt {
   color: var(--apagado);
-  padding-top: 3px;
 }
 dd {
-  font-size: 23px;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  font-weight: 600;
+  overflow-wrap: break-word;
 }
 .texto {
-  color: #d8d0de;
   display: grid;
+  font-size: 18px;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 16px;
   max-width: 62ch;
 }
 details {
-  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
 }
 summary {
-  align-items: baseline;
+  align-items: center;
   cursor: pointer;
   display: flex;
-  font-size: 18px;
   font-weight: 600;
   gap: 16px;
   justify-content: space-between;
   list-style: none;
-  padding: 20px 0;
+  padding: 18px 0;
 }
 summary::-webkit-details-marker {
   display: none;
@@ -390,21 +320,18 @@ summary::after {
   color: var(--apagado);
   content: '+';
   font-size: 26px;
-  font-weight: 400;
   line-height: 1;
 }
 [open] > summary::after {
   content: '–';
 }
 summary h3 {
-  font-size: 23px;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  font-size: 20px;
+  line-height: 1.2;
 }
 details > p {
-  color: #d8d0de;
   max-width: 62ch;
-  padding-bottom: 22px;
+  padding-bottom: 20px;
 }
 .galeria {
   display: flex;
@@ -418,44 +345,113 @@ details > p {
   max-width: 88vw;
 }
 .galeria img {
-  border-radius: 20px;
+  border-radius: 14px;
+  height: auto;
   max-height: 420px;
+  max-width: 100%;
   width: auto;
 }
-figcaption {
+.galeria figcaption {
   color: var(--apagado);
   font-size: 14px;
   margin-top: 8px;
 }
 
-.sitios a {
-  border-top: 1px solid var(--linea);
-  display: grid;
-  gap: 6px;
-  padding: 18px 0;
+/* Lo primero de «Dónde salir», una ciudad o un tema */
+main .cabeza {
+  border: 0;
+  margin: 0;
+  padding-top: 34px;
+}
+.cabeza h1 span {
+  background: linear-gradient(transparent 82%, var(--oro) 82% 94%, transparent 94%);
+}
+.cabeza p {
+  color: #39383d;
+  font-size: 18px;
+  margin-top: 16px;
+  max-width: 56ch;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.chips > * {
+  border: 1px solid #cfcdd1;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 9px 16px;
+}
+.chips :is([aria-pressed='true'], [aria-current]) {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+}
+
+/* Los sitios: en el móvil, el dibujo al lado; en el ordenador, encima. Los que no tienen, en filas. */
+.sitios {
+  margin-top: 20px;
 }
 .sitios b {
-  font-size: 30px;
+  display: block;
+  font-size: 21px;
 }
 .sitios span {
   color: var(--apagado);
-  font-size: 16px;
-  line-height: 1.35;
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.sitios:not(.tarjetas) li {
+  border-bottom: 1px solid var(--linea);
+}
+.sitios:not(.tarjetas) a {
+  display: block;
+  padding: 16px 0;
+}
+.tarjetas {
+  display: grid;
+  gap: 20px;
+}
+.tarjetas a {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+}
+.tarjetas img {
+  aspect-ratio: 1.12;
+  background: #1c1018;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center 43%;
+  width: 98px;
+}
+.credito {
+  color: var(--apagado);
+  font-size: 13px;
+  margin-top: 14px;
 }
 .ciudades {
-  color: var(--apagado);
   columns: 150px;
   margin-top: 18px;
 }
 .ciudades a {
   display: block;
-  padding: 7px 0;
+  font-weight: 600;
+  padding: 8px 0;
 }
 
 /* Fechas anunciadas por las salas */
+.fechas {
+  margin-top: 12px;
+}
 .fechas li {
   align-items: center;
-  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
   display: grid;
   gap: 16px;
   grid-template-columns: 44px minmax(0, 1fr) auto;
@@ -468,15 +464,15 @@ figcaption {
   text-align: center;
 }
 .fechas time b {
-  color: var(--texto);
+  color: var(--tinta);
   display: block;
-  font: 500 28px/1.1 var(--titulo);
+  font: 800 26px/1.1 var(--titulo);
 }
 .fechas h3 {
-  font-size: 22px;
+  font-size: 20px;
   margin-bottom: 4px;
 }
-.fechas span {
+.fechas :is(span, .sala) {
   color: var(--apagado);
   display: block;
   font-size: 15px;
@@ -484,74 +480,62 @@ figcaption {
 .fechas .sala {
   font-weight: 600;
 }
-.fechas :is(.boton, .suave) {
+.fechas .suave {
   font-size: 15px;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 16px;
 }
 
 /* Buscar */
 [data-buscador] {
+  margin-top: 22px;
   max-width: 760px;
   min-height: 60px;
 }
 .buscar {
   align-items: center;
-  background: var(--texto);
-  border-radius: 999px;
-  color: #5d5348;
+  border: 1.5px solid var(--tinta);
+  border-radius: 16px;
   display: flex;
   height: 60px;
-  padding: 0 7px 0 20px;
+  padding: 0 6px 0 16px;
 }
 .buscar:focus-within {
-  outline: 2px solid var(--oro);
-  outline-offset: 3px;
-}
-.buscar svg {
-  flex: none;
+  outline: 3px solid var(--oro);
 }
 .buscar input {
   appearance: none;
   background: none;
   border: 0;
-  color: var(--sobre-oro);
-  color-scheme: light;
+  color: inherit;
   flex: 1;
   font: inherit;
-  font-size: 16px;
   height: 100%;
   min-width: 0;
   outline: 0;
   padding: 0 8px 0 10px;
 }
 .buscar input::placeholder {
-  color: inherit;
+  color: var(--apagado);
   opacity: 1;
 }
 .buscar button {
-  background: var(--sobre-oro);
-  border-radius: 999px;
-  color: var(--texto);
+  background: var(--suave);
+  border-radius: 11px;
   flex: none;
   font-size: 15px;
   font-weight: 700;
   height: 46px;
-  padding: 0 16px;
+  padding: 0 14px;
 }
 .hallazgos {
-  background: var(--fondo);
-  border-radius: 24px;
-  margin-top: 12px;
-}
-.hallazgos li:last-child > * {
-  border: 0;
+  margin-top: 8px;
 }
 .hallazgos :is(a, .aviso) {
   border-bottom: 1px solid var(--linea);
   display: block;
   font-weight: 600;
-  padding: 13px 20px;
+  padding: 12px 4px;
 }
 .hallazgos span {
   color: var(--apagado);
@@ -562,113 +546,150 @@ figcaption {
 .mia {
   display: inline-block;
   font-weight: 600;
-  padding: 14px 6px 0;
+  padding: 14px 4px 0;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 dialog {
-  background: var(--fondo);
+  background: #fff;
   border: 0;
   color: inherit;
   height: 100dvh;
-  margin: 0;
   max-height: none;
   max-width: none;
-  padding: 76px var(--margen) var(--margen);
+  padding: 72px 20px 20px;
   width: 100%;
 }
 dialog::backdrop {
-  background: rgb(0 0 0 / 64%);
+  background: rgb(19 18 22 / 50%);
 }
 .cerrar {
-  background: none;
   font-weight: 600;
   min-height: 44px;
   padding: 0 6px;
   position: absolute;
-  right: var(--margen);
-  top: 16px;
+  right: 20px;
+  top: 14px;
 }
 
 @media (min-width: 900px) {
   :root {
-    --margen: max(clamp(40px, 5vw, 88px), (100vw - 1440px) / 2);
+    --margen: max(48px, (100vw - 1180px) / 2);
   }
   header {
-    padding-block: 26px;
+    min-height: 82px;
   }
-  main,
-  article {
-    gap: 110px;
+  header nav {
+    gap: 14px;
+  }
+  .marca {
+    font-size: 34px;
   }
   main {
-    padding-bottom: 120px;
+    padding-bottom: 56px;
   }
-  .ciudad {
-    padding-top: 120px;
+  main section {
+    margin-top: 72px;
+    padding-top: 34px;
   }
-  .vista {
-    --forma: calc(1600 / 844);
+  .camino {
+    min-height: 76px;
   }
-  .ambiente {
-    background-image: var(--ancha);
+  .hoja:has(figure) {
+    align-items: start;
+    gap: clamp(32px, 6vw, 88px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   }
-  .paisaje::after {
-    background:
-      linear-gradient(rgb(11 10 14 / 0) 80%, var(--fondo)),
-      linear-gradient(90deg, rgb(11 10 14 / 82%), rgb(11 10 14 / 0) 58%),
-      linear-gradient(rgb(11 10 14 / 62%), rgb(11 10 14 / 0) 42%);
+  .hoja figure {
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
+    order: 1;
   }
-  .rotulo {
-    max-width: 780px;
-    min-height: 480px;
-  }
-  .rotulo > p {
-    font-size: 21px;
-  }
-  .rotulo > p:not(.miga) {
-    max-width: 30ch;
-  }
-  /* En el ordenador, cuándo abre va encima de la ciudad. */
-  article > .ciudad,
-  article > .abre {
-    grid-area: 1 / 1;
-  }
-  article > .ciudad {
-    padding-bottom: 300px;
-  }
-  article > .ciudad .rotulo {
-    min-height: 340px;
-  }
-  article > .abre {
-    align-self: end;
-    margin: 0;
-    padding-bottom: 64px;
-    width: calc(440px + var(--margen));
-    padding-right: 0;
-  }
-  .datos,
-  .sitios {
-    column-gap: clamp(48px, 7vw, 120px);
+  .hoja:not(:has(figure)) .ficha {
+    container-type: normal;
     display: grid;
+    gap: clamp(32px, 6vw, 88px);
     grid-template-columns: 1fr 1fr;
   }
-  .datos > div {
-    grid-template-columns: 130px minmax(0, 1fr);
+  .hoja:not(:has(figure)) .ficha > div {
+    container-type: inline-size;
   }
-  .sitios a {
-    height: 100%;
-    padding: 22px 0;
+  .hoja:not(:has(figure)) .datos {
+    align-self: start;
+    margin: 0;
+  }
+  .cuando {
+    font-size: 20px;
+  }
+  .semana {
+    gap: 6px;
+  }
+  .acciones .boton {
+    flex: none;
+    min-height: 56px;
+    padding: 0 26px;
+  }
+  .datos > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  main .como {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr 1.9fr;
+  }
+  .como .texto {
+    margin: 0;
+  }
+  main .cabeza {
+    padding-top: 64px;
+  }
+  .cabeza p {
+    font-size: 19px;
+  }
+  .sitios {
+    display: grid;
+    gap: 0 5vw;
+    grid-template-columns: 1fr 1fr;
   }
   .sitios b {
-    font-size: 36px;
+    font-size: 25px;
+  }
+  .sitios span {
+    font-size: 16px;
+  }
+  .tarjetas {
+    gap: 36px 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tarjetas a {
+    display: block;
+  }
+  .tarjetas img {
+    aspect-ratio: 1.48;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+  .fechas {
+    display: grid;
+    gap: 0 5vw;
+    grid-template-columns: 1fr 1fr;
   }
   dialog {
-    border-radius: 28px;
+    border-radius: 20px;
     height: auto;
     margin: 12vh auto auto;
     max-width: 720px;
     min-height: 420px;
+  }
+}
+@media (hover: hover) {
+  .sitios a:hover b,
+  .camino a:hover,
+  footer nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 }
 /* Guía de NOTT · generada desde herramientas/guia */
