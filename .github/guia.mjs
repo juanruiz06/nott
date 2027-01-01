@@ -17,7 +17,7 @@ const fiestas = [];
 // Los sitios de una lista, en el orden en que se leen.
 const sitios = (html) =>
   Array.from(
-    html.matchAll(/<ul class="sitios">(.*?)<\/ul>/gs),
+    html.matchAll(/<ul class="sitios(?: tarjetas)?">(.*?)<\/ul>/gs),
     ([, lista]) => [...lista.matchAll(/<li><a href="(\/[^"]+)"/g)].map((m) => origen + m[1]),
   ).flat();
 for (const url of urls) {
@@ -51,8 +51,10 @@ for (const url of urls) {
       url + ' → ' + ruta,
     );
   }
-  // La imagen de arriba no es una foto, y se dice.
-  assert.match(html, /<footer>.*(?:es de ambiente|recreación en 3D)/s, url);
+  // Nada de 3D, y un dibujo nunca sale sin decir que lo es.
+  assert.doesNotMatch(html, /assets\/img\/(?:noche|ambiente)-/, url);
+  for (const [, pie] of html.matchAll(/venue_covers[^>]+><figcaption>(.*?)</g))
+    assert.equal(pie, 'Ilustración de NOTT hecha con IA', url);
   const tramos = pathname.split('/').length - 2;
   const ciudad = '/' + pathname.split('/')[1] + '/';
   if (tramos > 1) assert.ok(destinos.has(origen + ciudad), url);

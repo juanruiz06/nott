@@ -172,30 +172,6 @@ function buscador(caja) {
 for (const a of document.querySelectorAll('[data-ciudad]'))
   a.addEventListener('click', () => recordar(a.dataset.ciudad));
 
-// La ciudad se mueve: el vídeo se pone encima de su imagen cuando la página ya se ve, y se para si no se mira.
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!quieto && !navigator.connection?.saveData)
-  for (const foto of document.querySelectorAll('.vista picture')) {
-    const img = foto.querySelector('img');
-    const video = document.createElement('video');
-    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none' });
-    video.setAttribute('aria-hidden', 'true');
-    // Al girar el móvil o ensanchar la ventana cambia la imagen, y el vídeo con ella.
-    const poner = () => {
-      video.poster = img.currentSrc;
-      video.src = img.currentSrc.replace(/webp$/, 'mp4');
-      mira.unobserve(video);
-      mira.observe(video);
-    };
-    const mira = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    });
-    foto.after(video);
-    img.addEventListener('load', poner);
-    if (img.complete && img.currentSrc) poner();
-  }
-
 // Se busca sin salir de la página. En «Dónde salir», el buscador ya está delante.
 const hueco = document.querySelector('[data-buscador]');
 let campo = hueco && buscador(hueco);
