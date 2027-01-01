@@ -127,8 +127,19 @@ header .app {
   padding: 0 15px;
   white-space: nowrap;
 }
+.app span {
+  align-items: center;
+  display: flex;
+  gap: 5px;
+}
 .app svg {
   width: 16px;
+}
+header .salir {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 0 8px;
+  white-space: nowrap;
 }
 .marca {
   align-items: center;
@@ -572,6 +583,43 @@ dialog::backdrop {
   top: 14px;
 }
 
+/* En el móvil, «Dónde salir» se lee en la cabecera y las categorías van en una fila que se desliza. */
+@media (max-width: 540px) {
+  header :is([data-buscar], .app span) {
+    display: none;
+  }
+  header nav {
+    gap: 4px;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--margen) * -1);
+    overflow-x: auto;
+    padding-inline: var(--margen);
+    scrollbar-width: none;
+  }
+  .chips > * {
+    flex: none;
+  }
+  dd a {
+    display: inline-block;
+    padding: 6px 0;
+    margin: -6px 0;
+  }
+}
+@media (max-width: 350px) {
+  header .marca {
+    font-size: 21px;
+    gap: 3px;
+  }
+  header .marca img {
+    height: 28px;
+    width: 28px;
+  }
+  header .app {
+    padding: 0 11px;
+  }
+}
 @media (min-width: 900px) {
   :root {
     --margen: max(48px, (100vw - 1180px) / 2);
